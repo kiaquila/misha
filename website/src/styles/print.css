@@ -200,17 +200,14 @@
 
   .help-list li,
   .role-points li {
-    padding-left: 0.7rem;
+    /* Start each item on its heading's text edge, including wrapped lines. */
+    padding-left: 0;
     padding-block: 0;
   }
 
   .help-list li::before,
   .role-points li::before {
-    left: 0.05rem;
-    top: 0.55em;
-    width: 0.16rem;
-    height: 0.16rem;
-    background: var(--ink);
+    content: none;
   }
 
   /* --- experience: dates left, role right, as on the source CV --- */
