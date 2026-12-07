@@ -115,6 +115,12 @@ Local preview:
 npm --prefix website run dev
 ```
 
+If a pull-request event does not start CI, run the existing CI workflow on
+the PR branch with `pull_request_number` set to that PR's number. This also
+runs the Codex gate against the dispatched commit, using the gate code from
+`main`; a missing review, a different PR head or an unresolved thread still
+blocks it. A manual run without a PR number keeps the repository-only checks.
+
 ## Open items
 
 - **The contact address is a placeholder.** `links.email` is

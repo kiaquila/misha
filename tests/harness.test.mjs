@@ -30,6 +30,22 @@ function read(file) {
 
 const parse = (file) => YAML.parse(read(file));
 
+test("manual PR review checks use the dispatched head and a trusted gate", () => {
+  const workflow = parse(".github/workflows/ci.yml");
+  const inputs = workflow.on.workflow_dispatch.inputs;
+  assert.deepEqual(Object.keys(inputs), ["pull_request_number"], "no caller-selected review SHA");
+  assert.equal(inputs.pull_request_number.type, "number");
+  assert.equal(inputs.pull_request_number.default, 0);
+  const job = workflow.jobs["codex-review"];
+  assert.match(job.if, /github\.event_name == 'workflow_dispatch' && inputs\.pull_request_number > 0/);
+  const checkout = job.steps.find((step) => step.uses?.startsWith("actions/checkout@"));
+  assert.equal(checkout.with.ref, "${{ github.event.pull_request.base.sha || 'main' }}");
+  assert.equal(checkout.with["persist-credentials"], false);
+  const gate = job.steps.find((step) => step.run === "node scripts/check-codex-review.mjs");
+  assert.equal(gate.env.CODEX_REVIEW_HEAD_SHA, "${{ github.event.pull_request.head.sha || github.sha }}");
+  assert.equal(gate.env.CODEX_REVIEW_PR_NUMBER, "${{ github.event.pull_request.number || inputs.pull_request_number }}");
+});
+
 test("the harness stays out of GitHub language statistics", () => {
   const attribute = (file) => git("check-attr", "--cached", "linguist-vendored", "--", file).trim();
 
