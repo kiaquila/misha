@@ -1,6 +1,6 @@
 /* Single source of truth for every string on the page.
    Nothing here is invented: each block is traceable to the owner's own CV,
-   his GitHub profile README, or his public repositories. See
+   his GitHub profile README, his public repositories, or client corrections. See
    ../README.md for the provenance table. */
 
 /* Both are derived, never typed. A literal "18 years" passes today and lies
@@ -113,9 +113,11 @@ export const experience = {
       title: "Software Development Lead",
       company: "My.Games",
       place: "Remote",
+      /* Company description and payment-service scope supplied by the client. */
       context:
-        "VK Pay platform provides different payment services for VK users, " +
-        "various parts of the VK ecosystem and external customers.",
+        "MY.GAMES is a leading European gaming company based in Amsterdam, " +
+        "with over a billion registered users worldwide. " +
+        "Worked on the company's payment service.",
       points: [
         "Established stable weekly releases, replacing unpredictable monthly releases; post-release verification and rollback procedures reduced partial service degradation after faulty releases to minutes.",
         "Introduced story-point estimation and deeper task decomposition, making development timelines predictable.",
@@ -129,7 +131,9 @@ export const experience = {
       title: "Senior Backend Developer",
       company: "VK Pay",
       place: "Remote",
-      context: "",
+      context:
+        "VK Pay platform provides different payment services for VK users, " +
+        "various parts of the VK ecosystem and external customers.",
       points: [
         "Developing, optimizing and troubleshooting the backend for the website, mobile apps and internal API.",
         "Refactoring of the payment processing system (Perl, Kafka).",

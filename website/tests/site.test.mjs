@@ -82,9 +82,21 @@ test("the years of experience are derived, never typed", () => {
   assert.ok(html.includes(`>${years.backend}<`), "rendered backend years");
 });
 
-test("the VK Pay product paragraph is printed once, not twice", () => {
+test("each company description stays with its own role", () => {
   const occurrences = html.split("VK Pay platform provides").length - 1;
   assert.equal(occurrences, 1);
+  const roles = [...html.matchAll(/<article class="role-card">([\s\S]*?)<\/article>/g)]
+    .map((match) => match[1]);
+  const myGames = roles.find((role) => role.includes('>My.Games</span>'));
+  const vkPay = roles.find((role) => role.includes('>VK Pay</span>'));
+  assert.ok(myGames, "My.Games role exists");
+  assert.ok(vkPay, "VK Pay role exists");
+  assert.match(myGames, /MY\.GAMES is a leading European gaming company based in Amsterdam/);
+  assert.match(myGames, /over a billion registered users worldwide/);
+  assert.match(myGames, /Worked on the company&#39;s payment service/);
+  assert.doesNotMatch(myGames, /VK Pay platform provides/);
+  assert.match(vkPay, /VK Pay platform provides/);
+  assert.doesNotMatch(vkPay, /MY\.GAMES is/);
 });
 
 /* --- the design decisions --------------------------------------------- */

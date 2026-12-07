@@ -100,9 +100,9 @@ from it.
   and July 2016, so every build between January and those months would have
   claimed a year early. The CV names months and not days, so that is the
   granularity — do not invent a start date to get finer.
-- The two VK roles share one product paragraph in the CV. The page prints it
-  **once**, on the more recent role; a test counts it. Restoring the second
-  copy makes the page read like a paste error.
+- The VK Pay product paragraph belongs **only to VK Pay**, never My.Games.
+  My.Games has its own company description and payment-service context,
+  supplied by the client. A test checks the rendered role boundaries.
 - The skills section's "Languages" is programming languages; what he speaks is
   labelled "Spoken". Both were called "Languages" once and sat on the same
   screen.

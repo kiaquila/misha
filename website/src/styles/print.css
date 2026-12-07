@@ -26,6 +26,7 @@
     --ink-mute: #444444;
     --hair: #bbbbbb;
     --line: #bbbbbb;
+    --track-label: 0.04em;
     --gutter: 0;
     --space-3xs: 0.05rem;
     --space-2xs: 0.1rem;
@@ -182,9 +183,13 @@
   }
 
   .help h3 {
+    margin-bottom: 0.15rem;
     padding-bottom: 0;
     border-bottom: 0;
-    font-size: 7.5pt;
+    font-size: 9pt;
+    /* Screen tracking breaks words apart in PDF text extraction. */
+    letter-spacing: normal;
+    break-after: avoid;
   }
 
   .help-list,

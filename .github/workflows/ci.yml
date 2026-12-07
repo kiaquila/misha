@@ -8,6 +8,12 @@ on:
   schedule:
     - cron: "0 6 * * 1"
   workflow_dispatch:
+    inputs:
+      pull_request_number:
+        description: Pull request to check for a Codex review of this branch head
+        type: number
+        required: false
+        default: 0
 
 permissions:
   contents: read
@@ -84,7 +90,7 @@ jobs:
 
   codex-review:
     name: codex-review
-    if: github.event_name == 'pull_request'
+    if: github.event_name == 'pull_request' || (github.event_name == 'workflow_dispatch' && inputs.pull_request_number > 0)
     runs-on: ubuntu-latest
     timeout-minutes: 10
     permissions:
@@ -95,7 +101,7 @@ jobs:
       - name: Checkout
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
-          ref: ${{ github.event.pull_request.base.sha }}
+          ref: ${{ github.event.pull_request.base.sha || 'main' }}
           persist-credentials: false
 
       - name: Setup Node
@@ -106,6 +112,6 @@ jobs:
       - name: Require a Codex review of this head
         env:
           GITHUB_TOKEN: ${{ github.token }}
-          CODEX_REVIEW_PR_NUMBER: ${{ github.event.pull_request.number }}
-          CODEX_REVIEW_HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+          CODEX_REVIEW_PR_NUMBER: ${{ github.event.pull_request.number || inputs.pull_request_number }}
+          CODEX_REVIEW_HEAD_SHA: ${{ github.event.pull_request.head.sha || github.sha }}
         run: node scripts/check-codex-review.mjs
