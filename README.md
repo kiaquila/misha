@@ -22,8 +22,8 @@ sections, after the client's reference:
 ## Source of truth
 
 Nothing on this page is invented. Every string lives in
-[`website/src/content.js`](./website/src/content.js) and comes from one of
-three places the owner controls:
+[`website/src/content.js`](./website/src/content.js) and comes from
+the owner's sources and explicit client corrections:
 
 | Item | Value | Source |
 | --- | --- | --- |
@@ -36,6 +36,7 @@ three places the owner controls:
 | Location | Buenos Aires | GitHub profile |
 | Positioning line and "What I can help with" | Verbatim | GitHub profile README |
 | Summary, roles, dates, achievements | Condensed, no claim added | CV and owner confirmation |
+| My.Games company description and payment-service scope; VK Pay paragraph placement | Client correction, 2026-12-07 | client |
 | Education, spoken languages | 2003–2008 PSTU, IT; English C1, Spanish A1, Russian native | CV and owner confirmation |
 | `cabadrive`, `takeyourmeds` | Descriptions from the repositories | GitHub |
 
